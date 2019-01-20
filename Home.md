@@ -40,9 +40,33 @@ and
 The first argument, `IPipelineComponentResolver`, is used to resolve any components that are requested.  The second argument, `IEnumerable<string>` or `IEnumerable<Type>`, is used to instruct the resolver which components should be resolved and in what order.  The third argument, `IDictionary<string, IDictionary<string, string>>`, provides configuration settings to the components.
 
 When using `IEnumerable<string>` type as second argument, the framework will use each string as an argument to the resolver 
-method `T GetInstance<T>(string name)` directly.  When using `IEnumerable<Type>`, the framework will use Name property of each type to pass to the resolver.  
+method `T GetInstance<T>(string name)` directly.  When using `IEnumerable<Type>`, the framework will use Name property of each Type.  
 
 ### Configuration Settings
+
+All component configuration settings are passed into the pipelines using `IDictionary<string, IDictionary<string, string>>` constructor argument.  This essentially represents a dictionary of key value pairs for each component by registered component name.  For example:
+```
+    var components = new Dictionary<string, IPipelineComponent>
+    {
+        {typeof(FooComponent).Name, new FooComponent()},
+        {typeof(DelayComponent).Name, new DelayComponent()},
+        {typeof(BarComponent).Name, new BarComponent()},
+    };
+
+    var resolver = new DictionaryPipelineComponentResolver(components);
+
+    var settings = new Dictionary<string, IDictionary<string, string>>
+    {
+        {typeof(DelayComponent).Name, new Dictionary<string, string>
+        {
+            {"DelayTimeSpan", "00:00:10"}
+        }}
+    };
+
+    var order = new List<Type> {typeof(FooComponent), typeof(DelayComponent), typeof(BarComponent)};
+
+    var pipeline = new AsyncPipeline<ExamplePipelinePayload>(resolver, order, settings);
+```
 
 ### Control Flow
 
