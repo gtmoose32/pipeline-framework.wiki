@@ -1,11 +1,11 @@
 A cross-platform library supporting .NET 4.6 and `netstandard2.0`.  Pipeline framework allows you to construct complex linear workflows out a set of components you create.
 
-##Concepts
+## Concepts
 
-###Component Resolution
+### Component Resolution
 
-###Configuration Settings
+### Configuration Settings
 
-###Control Flow
+### Control Flow
 
-###Exception Handling
+### Exception Handling
