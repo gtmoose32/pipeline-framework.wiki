@@ -2,46 +2,6 @@ A cross-platform library supporting .NET 4.6 and `netstandard2.0`, PipelineFrame
 
 ## Concepts
 
-### Component Resolution
-
-Pipelines are constructed using a set of components that are resolved using implementations of the following interface:
-
-```
-    public interface IPipelineComponentResolver
-    {
-        T GetInstance<T>(string name) where T : IPipelineComponent;
-    }
-```
-Both pipeline types `AsyncPipeline<T>` and `Pipeline<T>` provide two constructors which can be used to construct pipelines.  
-```
-     public AsyncPipeline(
-        IPipelineComponentResolver resolver,
-        IEnumerable<string> componentNames,
-        IDictionary<string, IDictionary<string, string>> settings)
-
-     public AsyncPipeline(
-        IPipelineComponentResolver resolver,
-        IEnumerable<Type> componentTypes,
-        IDictionary<string, IDictionary<string, string>> settings)
-```
-and 
-```
-     public Pipeline(
-        IPipelineComponentResolver resolver,
-        IEnumerable<string> componentNames,
-        IDictionary<string, IDictionary<string, string>> settings)
-
-     public Pipeline(
-        IPipelineComponentResolver resolver,
-        IEnumerable<Type> componentTypes,
-        IDictionary<string, IDictionary<string, string>> settings)
-```
-
-The first argument, `IPipelineComponentResolver`, is used to resolve any components that are requested.  The second argument, `IEnumerable<string>` or `IEnumerable<Type>`, is used to instruct the resolver which components should be resolved and in what order.  The third argument, `IDictionary<string, IDictionary<string, string>>`, provides configuration settings to the components.
-
-When using `IEnumerable<string>` type as second argument, the framework will use each string as an argument to the resolver 
-method `T GetInstance<T>(string name)` directly.  When using `IEnumerable<Type>`, the framework will use Name property of each Type.  
-
 ### Configuration Settings
 
 All component configuration settings are passed into the pipelines using `IDictionary<string, IDictionary<string, string>>` constructor argument.  This essentially represents a dictionary of key value pairs for each component by registered component name.  For example:
