@@ -46,3 +46,22 @@ and
 PipelineComponentBase<T> : IPipelineComponent<T>
 ```
 Both of these abstract base classes provide a settings property, ` protected IDictionary<string, string> Settings { get; }`.  It is recommended that all components inherit from one of these base classes depending on the type of pipeline you would like to construct.  These classes provide the settings initialization code that can be overridden.
+
+The following extension methods are also provided to help you work with configuration settings within your component more easily.
+```
+    public static T GetSettingValue<T>(
+        this IDictionary<string, string> settings, 
+        string name, 
+        bool throwOnSettingNotFound = true)
+
+    public static T GetSettingValue<T>(
+        this IDictionary<string, string> settings, 
+        string name, 
+        T defaultValue, 
+        bool throwOnSettingNotFound = true)
+
+    public static string GetSettingValue(
+        this IDictionary<string, string> settings, 
+        string name, 
+        bool throwOnSettingNotFound = true)
+```
