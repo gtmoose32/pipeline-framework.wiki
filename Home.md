@@ -9,11 +9,6 @@ Pipelines are constructed using a set of components that are resolved using impl
 ```
     public interface IPipelineComponentResolver
     {
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="name"></param>
-        /// <returns></returns>
         T GetInstance<T>(string name) where T : IPipelineComponent;
     }
 ```
