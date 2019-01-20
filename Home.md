@@ -72,7 +72,7 @@ All component configuration settings are passed into the pipelines using `IDicti
 ```
 When the DelayComponent above is resolved, it will locate its configuration in the settings argument by name.  The framework will then automatically call `void Initialize(string name, IDictionary<string, string> settings)` from the `IPipelineComponent` interface.  
 
-Initialize can be overridden to provide component initialization.  For example:
+Initialize can be overridden to provide custom component initialization.  For example:
 ```
     private TimeSpan _delay;
 
