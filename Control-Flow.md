@@ -8,7 +8,8 @@ There are certain scenarios where you might want a component to signal the pipel
 ```
     public class BarComponent : AsyncPipelineComponentBase<ExamplePipelinePayload>
     {
-        public override async Task<ExamplePipelinePayload> ExecuteAsync(ExamplePipelinePayload payload, CancellationToken cancellationToken)
+        public override async Task<ExamplePipelinePayload> ExecuteAsync(
+            ExamplePipelinePayload payload, CancellationToken cancellationToken)
         {
             payload.Result = await Task.Run(() =>
                 {
@@ -18,7 +19,8 @@ There are certain scenarios where you might want a component to signal the pipel
                 cancellationToken);
             
             if (payload.Result == null)
-                return null;  //Terminate the pipeline because required data couldn't be retrieved.
+                //Terminate the pipeline because required data couldn't be retrieved.
+                return null;  
 
             payload.Messages.Add($"Component {Name} called external api and returned result {payload.Result}");
 
