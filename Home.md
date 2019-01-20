@@ -37,7 +37,10 @@ and
         IDictionary<string, IDictionary<string, string>> settings)
 ```
 
-The first argument, `IPipelineComponentResolver`, is used to resolve any components that are requested.  The second argument, `IEnumerable<string>` or `IEnumerable<Type>`, is used to instruct the resolver which components should be resolved and in what order.  The third argument, `IDictionary<string, IDictionary<string, string>>`, provides configuration settings to individual components.
+The first argument, `IPipelineComponentResolver`, is used to resolve any components that are requested.  The second argument, `IEnumerable<string>` or `IEnumerable<Type>`, is used to instruct the resolver which components should be resolved and in what order.  The third argument, `IDictionary<string, IDictionary<string, string>>`, provides configuration settings to the components.
+
+When using `IEnumerable<string>` type as second argument, the framework will use each string as an argument to the resolver 
+method `T GetInstance<T>(string name)` directly.  When using `IEnumerable<Type>`, the framework will use Name property of each type to pass to the resolver.  
 
 ### Configuration Settings
 
