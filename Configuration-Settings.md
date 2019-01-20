@@ -37,3 +37,12 @@ Initialize can be overridden to provide custom component initialization.  For ex
         _delay = Settings.GetSettingValue("DelayTimeSpan", TimeSpan.FromSeconds(5), false);
     }
 ```
+The framework provides two base classes for components.
+```
+AsyncPipelineComponentBase<T> : IAsyncPipelineComponent<T>
+```
+and
+```
+PipelineComponentBase<T> : IPipelineComponent<T>
+```
+Both of these abstract base classes provide a settings property, ` protected IDictionary<string, string> Settings { get; }`.  It is recommended that all components inherit from one of these base classes depending on the type of pipeline you would like to construct.  These classes provide the settings initialization code that can be overridden.
