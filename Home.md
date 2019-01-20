@@ -12,7 +12,7 @@ Pipelines are constructed using a set of components that are resolved using impl
         T GetInstance<T>(string name) where T : IPipelineComponent;
     }
 ```
-Both pipeline types `AsyncPipeline<T>` and `Pipeline<T>` provide two constructors which can be used to build pipelines.  
+Both pipeline types `AsyncPipeline<T>` and `Pipeline<T>` provide two constructors which can be used to construct pipelines.  
 ```
      public AsyncPipeline(
         IPipelineComponentResolver resolver,
@@ -36,6 +36,9 @@ and
         IEnumerable<Type> componentTypes,
         IDictionary<string, IDictionary<string, string>> settings)
 ```
+
+The first argument, `IPipelineComponentResolver`, is used to resolve any components that are requested.  The second argument, `IEnumerable<string>` or `IEnumerable<Type>`, is used to instruct the resolver which components should be resolved and in what order.  The third argument, `IDictionary<string, IDictionary<string, string>>`, provides configuration settings to individual components.
+
 ### Configuration Settings
 
 ### Control Flow
