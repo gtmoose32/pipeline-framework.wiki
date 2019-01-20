@@ -63,7 +63,10 @@ All component configuration settings are passed into the pipelines using `IDicti
         }}
     };
 
-    var order = new List<Type> {typeof(FooComponent), typeof(DelayComponent), typeof(BarComponent)};
+    var order = new List<Type>
+    {
+        typeof(FooComponent), typeof(DelayComponent), typeof(BarComponent)
+    };
 
     var pipeline = new AsyncPipeline<ExamplePipelinePayload>(resolver, order, settings);
 ```
