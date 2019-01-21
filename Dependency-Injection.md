@@ -1,0 +1,1 @@
+Pipeline Framework can be used with some popular .Net Dependency Injection (IOC) containers.  If you are interested in using a Dependency Injection (IOC) container, check out the extension projects in their own repository, [Pipeline Framework Dependency Injection](https://github.com/gtmoose32/pipeline-framework-di).
