@@ -17,7 +17,21 @@ Here is an example of how you might want to handle exceptions from pipeline exec
             executionException.ThrowingComponent.Name);
     }
 ```
+This exception also captures the throwing component as you can see in the example above.
 
 ```PipelineComponentSettingNotFoundException```
+
+This exception is thrown whenever an attempt is made to access the `Settings` dictionary indexer by key when the key doesn't exist.  For example:
+
+```
+    public override void Initialize(string name, IDictionary<string, string> settings)
+    {
+        base.Initialize(name, settings);
+
+        _someSetting = Settings["SomeSettingName"];
+    }
+```
+
+This exception is very helpful tracking down missing component configurations when building large complex pipelines especially.  It exposes properties for both the throwing component and the missing key.
 
 ```PipelineComponentNotFoundException```
