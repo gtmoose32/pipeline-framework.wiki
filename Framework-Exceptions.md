@@ -7,10 +7,6 @@ This is the primary exception that can be raised during the execution of any pip
     {
         var result = await pipeline.ExecuteAsync(new ExamplePipelinePayload(), CancellationToken.None);
     }
-    catch (OperationCanceledException)
-    {
-        throw;
-    }
     catch (PipelineExecutionException executionException)
     {
         logger.Error(
