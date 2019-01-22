@@ -34,6 +34,8 @@ This exception also captures the throwing component as you can see in the exampl
 
 This exception is very helpful tracking down missing component configurations when building large complex pipelines especially.  It exposes properties for both the throwing component and the missing key.
 
+The framework also provides helpful extension methods for configuration settings mentioned [here](https://github.com/gtmoose32/pipeline-framework/wiki/Configuration-Settings).
+
 ### PipelineComponentNotFoundException
 
 `PipelineComponentNotFoundException` is thrown by the `DictionaryPipelineComponentResolver` whenever a call to `T GetInstance<T>(string name)` cannot find a component by the specified name.
