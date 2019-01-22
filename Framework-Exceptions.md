@@ -5,13 +5,13 @@ This is the primary exception that can be raised during the execution of any pip
 ```
     try
     {
-        var result = await pipeline.ExecuteAsync(new ExamplePipelinePayload(), CancellationToken.None);
+        var result = await pipeline.ExecuteAsync(payload, cancellationToken);
     }
     catch (PipelineExecutionException executionException)
     {
         logger.Error(
             executionException.InnerException, 
-            "Pipeline execution halted! Component '{ComponentName}' threw an unhandled exception.", 
+            "Pipeline execution halted! Component '{Name}' threw an unhandled exception.", 
             executionException.ThrowingComponent.Name);
     }
 ```
