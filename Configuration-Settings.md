@@ -2,16 +2,16 @@ All component configuration settings are passed into the pipelines using `IDicti
 ```
     var components = new Dictionary<string, IPipelineComponent>
     {
-        {typeof(FooComponent).Name, new FooComponent()},
-        {typeof(DelayComponent).Name, new DelayComponent()},
-        {typeof(BarComponent).Name, new BarComponent()},
+        {nameof(FooComponent), new FooComponent()},
+        {nameof(DelayComponent), new DelayComponent()},
+        {nameof(BarComponent), new BarComponent()},
     };
 
     var resolver = new DictionaryPipelineComponentResolver(components);
 
     var settings = new Dictionary<string, IDictionary<string, string>>
     {
-        {typeof(DelayComponent).Name, new Dictionary<string, string>
+        {nameof(DelayComponent), new Dictionary<string, string>
         {
             {"DelayTimeSpan", "00:00:10"}
         }}
