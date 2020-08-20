@@ -1,5 +1,7 @@
 # Sample Usage
 
+Note: The below is only required if configuring a pipeline directly versus through the extension methods provided for use with `Microsoft.Extensions.DependencyInjection`.
+
 ## Async
 ````
 IAsyncPipeline<ExamplePipelinePayload> pipeline = PipelineBuilder<ExamplePipelinePayload>
