@@ -5,7 +5,7 @@ Note: The below is only required if configuring a pipeline directly versus throu
 ## Async
 ````
 IAsyncPipeline<ExamplePipelinePayload> pipeline = PipelineBuilder<ExamplePipelinePayload>
-    .Async()
+    .InitializeAsyncPipeline()
     .WithComponent<FooComponent>()
     .WithComponent<DelayComponent>()
     .WithComponent<BarComponent>()
@@ -17,7 +17,7 @@ IAsyncPipeline<ExamplePipelinePayload> pipeline = PipelineBuilder<ExamplePipelin
 ## Non-Async
 ````
 IPipeline<ExamplePipelinePayload> pipeline = PipelineBuilder<ExamplePipelinePayload>
-    .NonAsync()
+    .InitializePipeline()
     .WithComponent<FooComponentNonAsync>()
     .WithComponent<DelayComponentNonAsync>()
     .WithComponent<BarComponentNonAsync>()
