@@ -6,7 +6,7 @@ Pipelines are constructed using a set of components that are resolved using impl
         T GetInstance<T>(string name) where T : IPipelineComponent;
     }
 ```
-The core framework only provides one implementation for `IPipelineComponentResolver` out of the box, `DictionaryPipelineComponentResolver`.  If you would like to use a dependency injection (IOC) container for component resolution, please visit the [Pipeline Framework Dependency Injection](https://github.com/gtmoose32/pipeline-framework-di) site.  
+The core framework only provides one implementation for `IPipelineComponentResolver` out of the box, `DictionaryPipelineComponentResolver`.  If you would like to use a dependency injection (IOC) container for component resolution, please visit the [Pipeline Framework Dependency Injection](https://github.com/gtmoose32/pipeline-framework/wiki/Dependency-Injection) wiki page.  
 
 Both pipeline types `AsyncPipeline<T>` and `Pipeline<T>` provide two constructors which can be used to construct pipelines.  
 ```
