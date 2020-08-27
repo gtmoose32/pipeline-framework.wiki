@@ -2,6 +2,36 @@
 
 Pipeline Framework has some built in hooks you can extend to provide status feedback on the execution of each component within your pipeline.  By implementing, [IPipelineComponentExecutionStatusReceiver](https://github.com/gtmoose32/pipeline-framework/blob/master/src/PipelineFramework.Core/Abstractions/IPipelineComponentExecutionStatusReceiver.cs) or [IAsyncPipelineComponentExecutionStatusReceiver](https://github.com/gtmoose32/pipeline-framework/blob/master/src/PipelineFramework.Core/Abstractions/IAsyncPipelineComponentExecutionStatusReceiver.cs) (depending on the type of pipeline you choose), you can receive status notifications for each executing component and handle those notifications as you see fit.
  
+### Registering Component Execution Status Receiver
+
+There are currently two ways to accomplish this:
+
+Using builder:
+```C#
+var pipeline = PipelineBuilder<ExamplePipelinePayload>
+    .InitializeAsyncPipeline(new ExecutionStatusReceiver())
+    .WithComponent<FooComponent>()
+    .WithComponent<DelayComponent>()
+    .WithComponent<BarComponent>()
+    .WithComponentResolver(resolver)
+    .WithSettings(settings)
+    .Build();
+```
+
+Using Microsoft Dependency Injection Extension Package:
+```C#
+    var services = new ServiceCollection();
+
+    services
+        .AddPipelineFramework()
+        .AddAsyncPipeline<ExamplePipelinePayload, ExecutionStatusReceiver>(
+            cfg => cfg
+                .WithComponent<FooComponent>()
+                .WithComponent<DelayComponent>()
+                .WithComponent<BarComponent>(),
+            settings);
+```
+
 ### Example usage with [Serilog](https://serilog.net/):
 
 ```C#
