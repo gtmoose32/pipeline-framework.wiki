@@ -1,4 +1,4 @@
-All component configuration settings are passed into the pipelines using `IDictionary<string, IDictionary<string, string>>` constructor argument.  This essentially represents a dictionary of key value pairs for each component by registered component name.  For example:
+All component configuration settings are passed into the pipelines using `IDictionary<string, IDictionary<string, string>>` constructor argument.  This essentially represents a dictionary of key value pairs for each component by registered component name(component name is always the Type.Name).  For example:
 ```
     var components = new Dictionary<string, IPipelineComponent>
     {
@@ -24,15 +24,15 @@ All component configuration settings are passed into the pipelines using `IDicti
 
     var pipeline = new AsyncPipeline<ExamplePipelinePayload>(resolver, order, settings);
 ```
-When the DelayComponent above is resolved, it will locate its configuration in the settings argument by name.  The framework will then automatically call `void Initialize(string name, IDictionary<string, string> settings)` from the `IPipelineComponent` interface.  
+When the DelayComponent above is resolved, it will locate its configuration in the settings argument by name.  The framework will then automatically call `void Initialize(IDictionary<string, string> settings)` from the `IPipelineComponent` interface.  
 
 Initialize can be overridden to provide custom component initialization.  For example:
 ```
     private TimeSpan _delay;
 
-    public override void Initialize(string name, IDictionary<string, string> settings)
+    public override void Initialize(IDictionary<string, string> settings)
     {
-        base.Initialize(name, settings);
+        base.Initialize(settings);
 
         _delay = Settings.GetSettingValue("DelayTimeSpan", TimeSpan.FromSeconds(5), false);
     }
