@@ -42,7 +42,7 @@ using System.Threading.Tasks;
 
 namespace PipelineFramework.Core.Examples
 {
-    public class ExecutionStatusReceiver : IAsyncPipelineComponentExecutionStatusReceiver
+    public class ExecutionStatusReceiver : IPipelineComponentExecutionStatusReceiver
     {
         private readonly ILogger _logger;
 
@@ -51,18 +51,16 @@ namespace PipelineFramework.Core.Examples
             _logger = logger;
         }
 
-        public Task ReceiveExecutionStartingAsync(PipelineComponentExecutionStartingInfo executionInfo)
+        public void ReceiveExecutionStarting(PipelineComponentExecutionStartingInfo executionInfo)
         {
             var logger = EnrichLogger(_logger, executionInfo.Payload);
             logger.Information(
                 "Component '{PipelineComponentName}' execution starting at {TimeStamp}",
                 executionInfo.PipelineComponentName,
                 executionInfo.TimeStamp.ToShortTimeString());
-
-            return Task.CompletedTask;
         }
 
-        public Task ReceiveExecutionCompletedAsync(PipelineComponentExecutionCompletedInfo executionInfo)
+        public void ReceiveExecutionCompleted(PipelineComponentExecutionCompletedInfo executionInfo)
         {
             var logger = EnrichLogger(_logger, executionInfo.Payload);
             if (executionInfo.Exception == null)
@@ -82,8 +80,6 @@ namespace PipelineFramework.Core.Examples
                     executionInfo.TimeStamp.ToShortTimeString(),
                     executionInfo.ExecutionTime.TotalMilliseconds);
             }
-
-            return Task.CompletedTask;
         }
 
         private static ILogger EnrichLogger(ILogger logger, object payload) =>
