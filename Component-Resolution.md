@@ -1,6 +1,6 @@
 Pipelines are constructed using a set of components that are resolved using implementations of the following interface:
 
-```
+```C#
     public interface IPipelineComponentResolver
     {
         T GetInstance<T>(string name) where T : IPipelineComponent;
