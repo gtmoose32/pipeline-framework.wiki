@@ -17,4 +17,4 @@ Example usage:
     var pipeline = provider.GetService<IAsyncPipeline<ExamplePipelinePayload>>();
 ```
 
-Previous versions of Pipeline Framework supported a few popular DI containers. If you are interested in potentially using this, check out the repository, [Pipeline Framework Dependency Injection](https://github.com/gtmoose32/pipeline-framework-di).
+Previous versions of Pipeline Framework supported a few popular DI containers. If you are interested in potentially using this, check out the repository  [here](https://github.com/gtmoose32/pipeline-framework-di).
