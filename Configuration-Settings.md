@@ -1,5 +1,5 @@
 All component configuration settings are passed into the pipelines using `IDictionary<string, IDictionary<string, string>>` constructor argument.  This essentially represents a dictionary of key value pairs for each component by registered component name(component name is always the Type.Name).  For example:
-```
+```C#
     var components = new Dictionary<string, IPipelineComponent>
     {
         {nameof(FooComponent), new FooComponent()},
@@ -27,7 +27,7 @@ All component configuration settings are passed into the pipelines using `IDicti
 When the DelayComponent above is resolved, it will locate its configuration in the settings argument by name.  The framework will then automatically call `void Initialize(IDictionary<string, string> settings)` from the `IPipelineComponent` interface.  
 
 Initialize can be overridden to provide custom component initialization.  For example:
-```
+```C#
     private TimeSpan _delay;
 
     public override void Initialize(IDictionary<string, string> settings)
@@ -38,17 +38,17 @@ Initialize can be overridden to provide custom component initialization.  For ex
     }
 ```
 The framework provides two base classes for components.
-```
+```C#
 AsyncPipelineComponentBase<T> : IAsyncPipelineComponent<T>
 ```
 and
-```
+```C#
 PipelineComponentBase<T> : IPipelineComponent<T>
 ```
 Both of these abstract base classes provide a settings property, ` protected IDictionary<string, string> Settings { get; }`.  It is recommended that all components inherit from one of these base classes depending on the type of pipeline you would like to construct.  These classes provide the settings initialization code that can be overridden.
 
 The following extension methods are also provided to help you work with configuration settings within your component more easily.
-```
+```C#
     public static T GetSettingValue<T>(
         this IDictionary<string, string> settings, 
         string name, 
