@@ -1,5 +1,7 @@
 Pipeline Framework now supports Microsoft Dependency Injection through an extensions package [PipelineFramework.Extensions.Microsoft.DependencyInjection](https://www.nuget.org/packages/PipelineFramework.Extensions.Microsoft.DependencyInjection/).
 
+[![nuget](https://img.shields.io/nuget/v/PipelineFramework.Extensions.Microsoft.DependencyInjection.svg)](https://www.nuget.org/packages/PipelineFramework.Extensions.Microsoft.DependencyInjection/)
+
 Example usage:
 ```C#
     var services = new ServiceCollection();
