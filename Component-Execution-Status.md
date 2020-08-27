@@ -1,3 +1,7 @@
+### Pipeline Component Execution Status Monitoring
+
+Pipeline Framework has some built in hooks you can extend to provide status feedback on the execution of each component within your pipeline.  By implementing, [IPipelineComponentExecutionStatusReceiver](https://github.com/gtmoose32/pipeline-framework/blob/master/src/PipelineFramework.Core/Abstractions/IPipelineComponentExecutionStatusReceiver.cs) or [IAsyncPipelineComponentExecutionStatusReceiver](https://github.com/gtmoose32/pipeline-framework/blob/master/src/PipelineFramework.Core/Abstractions/IAsyncPipelineComponentExecutionStatusReceiver.cs)(depending on the type of pipeline you choose), you can receive status notifications for each executing component and handle those notifications as you see fit.
+ 
 ### Example usage with [Serilog](https://serilog.net/):
 
 ```C#
