@@ -1,4 +1,4 @@
-Example usage with Serilog:
+Example usage with [Serilog](https://serilog.net/):
 ```C#
 using PipelineFramework.Abstractions;
 using Serilog;
