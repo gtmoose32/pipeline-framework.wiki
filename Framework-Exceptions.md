@@ -4,7 +4,7 @@
 
 Here is an example of how you might want to handle exceptions from pipeline execution.
 
-```
+```C#
     try
     {
         var result = await pipeline.ExecuteAsync(payload, cancellationToken);
@@ -23,10 +23,10 @@ This exception also captures the throwing component as you can see in the exampl
 
 `PipelineComponentSettingNotFoundException` is thrown whenever an attempt is made to access the `Settings` dictionary indexer by key when the key doesn't exist.  For example:
 
-```
-    public override void Initialize(string name, IDictionary<string, string> settings)
+```C#
+    public override void Initialize(IDictionary<string, string> settings)
     {
-        base.Initialize(name, settings);
+        base.Initialize(settings);
 
         _someSetting = Settings["SomeSettingName"];
     }
