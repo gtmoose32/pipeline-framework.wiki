@@ -17,4 +17,4 @@ Example usage:
     var pipeline = provider.GetService<IAsyncPipeline<ExamplePipelinePayload>>();
 ```
 
-Pipeline Framework can be used with some popular .Net dependency injection (IOC) containers.  If you are interested in using containers, check out the extension projects in their own repository, [Pipeline Framework Dependency Injection](https://github.com/gtmoose32/pipeline-framework-di).
+Previous versions of Pipeline Framework supported a few popular DI containers. If you are interested in potentially using this, check out the repository, [Pipeline Framework Dependency Injection](https://github.com/gtmoose32/pipeline-framework-di).
