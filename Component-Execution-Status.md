@@ -42,7 +42,6 @@ using System.Threading.Tasks;
 
 namespace PipelineFramework.Core.Examples
 {
-    [ExcludeFromCodeCoverage]
     public class ExecutionStatusReceiver : IAsyncPipelineComponentExecutionStatusReceiver
     {
         private readonly ILogger _logger;
