@@ -4,7 +4,7 @@ When a pipeline is executed, all components the pipeline is comprised of will be
 If an unhandled exception occurs in an underlying component during pipeline execution, this will terminate the pipeline without it finishing execution of any remaining components.
 
 ### Component Specified Termination
-There are certain scenarios where you might want a component to signal the pipeline is done executing for one reason or another.  For example, a required api call might have failed to retrieve data required for the next component scheduled to execute.  In this case, the component understands the pipeline really can't continue without the required data so it signals the framework to terminate execution.  This is done by returning `null` from the component like so:
+There are certain scenarios where you might want a component to signal the pipeline is done executing for one reason or another.  For example, a required api call might have failed to retrieve data required for the next component scheduled to execute.  In this case, the component understands the pipeline really can't continue without the required data so it signals the framework to terminate execution.  This is done by returning a `null` pipeline payload from the component like so:
 ```C#
     public class GetOrderComponent : AsyncPipelineComponentBase<PipelinePayload>
     {
