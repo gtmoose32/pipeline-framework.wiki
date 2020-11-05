@@ -27,4 +27,4 @@ There are certain scenarios where you might want a component to signal the pipel
         }
     }
 ```
-**Note:**  Returning a null Task<PipelinePayload> is not the same as returning a null PipelinePayload.  If the method is not marked `async` and null `Task<PipelinePayload>` is returned the `AsyncPipeline` will throw an exception.  If the method is not marked `async`, you would need to return `Task.FromResult<PipelinePayload>(null)` instead.
+**Note:**  Returning a null Task<PipelinePayload> is not the same as returning a null PipelinePayload.  If the method is not marked `async` and null is returned, the `AsyncPipeline` will throw an exception.  In this scenario, you would need to return `Task.FromResult<PipelinePayload>(null)` instead.
